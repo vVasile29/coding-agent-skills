@@ -1,0 +1,8 @@
+{
+  "references": {
+    "engineering-context": {
+      "path": "~/Engineering Context",
+      "description": "Repository- and branch-scoped coding context stored as independent OKF v0.2 bundles in an Obsidian vault."
+    }
+  }
+}
