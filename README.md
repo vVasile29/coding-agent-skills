@@ -1,105 +1,81 @@
 # Coding Agent Skills
 
-Portable Agent Skills and OpenCode integration for maintaining substantial
-coding context as repository- and branch-scoped OKF v0.2 bundles in an Obsidian
-vault.
+Agent-neutral skills for maintaining substantial coding context as
+repository- and branch-scoped [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+bundles.
 
-## Included skill
+## Included Skill
 
 `coding-context-okf` activates for refactors, migrations, cross-cutting
-features, multi-session work, and multi-agent work. It:
-
-- stores each Git remote as an independent OKF bundle;
-- uses each non-default branch as the work scope;
-- handles Git worktrees through shared repository identity;
-- uses standard Markdown compatible with Obsidian;
-- creates minimal context first and expands only when useful;
-- keeps the source repository authoritative;
-- never commits vault changes unless explicitly requested.
-
-The format source of truth is the
-[Open Knowledge Format v0.2 specification](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md).
+features, multi-session work, multi-agent work, and work across Git worktrees.
+It stores each Git remote as an independent OKF bundle and each non-default
+branch as a work scope while keeping the source repository authoritative.
 
 ## Requirements
 
 - Git
-- Node.js and npm/npx
-- OpenCode
-- Obsidian is optional; Markdown filesystem access is the primary interface
-- Obsidian CLI is optional and requires a running Obsidian application
+- An agent that supports the Agent Skills format
 
-## Full setup from a clone
+The skill has no prerequisite skills and no Node.js runtime requirement.
+Obsidian and its CLI are optional; ordinary Markdown filesystem access is all
+the workflow requires.
 
-Clone this repository, then run:
+## Install
 
-```bash
-./scripts/setup.sh
-```
-
-The setup is idempotent. It:
-
-- creates `~/Engineering Context` as a local Git-backed Obsidian vault;
-- installs `find-skills`, `obsidian-markdown`, and `obsidian-cli`;
-- installs `coding-context-okf` from this checkout;
-- adds the marked activation rule to `~/.config/opencode/AGENTS.md`;
-- merges the vault reference into `~/.config/opencode/opencode.jsonc` while
-  preserving JSONC comments and unrelated configuration.
-
-Existing OpenCode configuration is backed up before it is changed. The setup
-does not create commits or configure remotes.
-
-Restart OpenCode after setup.
-
-## Custom vault location
-
-Set environment variables before setup and in sessions that use the skill:
+Install the skill with the Skills CLI and select the desired agent and scope
+when prompted:
 
 ```bash
-export ENGINEERING_CONTEXT_VAULT="$HOME/Engineering Context"
-export ENGINEERING_CONTEXT_VAULT_NAME="Engineering Context"
-./scripts/setup.sh
+npx skills add vVasile29/coding-agent-skills --skill coding-context-okf
 ```
 
-The default location and name are both `Engineering Context` under the current
-user's home directory.
+The installer handles skill discovery. The skill does not modify agent or host
+configuration.
 
-## Install only the skill from GitHub
+## First Activation
 
-After pushing this repository, replace `<owner>` below:
+On the first qualifying task, the skill resolves the current Git remote and
+non-default branch, then creates the minimal OKF bundle under
+`$HOME/Engineering Context`. It creates only the vault root, `repositories/`,
+the repository and branch directory chain, and the required Markdown files.
+It does not create Obsidian configuration or initialize a Git repository in the
+vault.
+
+If the agent cannot access the vault path, grant its normal external-directory
+permission when requested. Obsidian does not need to be installed or running.
+You may open the directory as an Obsidian vault later if desired.
+
+## Custom Vault Path
+
+Set `ENGINEERING_CONTEXT_VAULT` in the agent's environment:
 
 ```bash
-npx skills add <owner>/coding-agent-skills@coding-context-okf --agent opencode -g -y --copy
+export ENGINEERING_CONTEXT_VAULT="$HOME/Documents/Engineering Context"
 ```
 
-This installs only the orchestration skill. Use `scripts/setup.sh` from a clone
-when you also want the vault, dependency skills, activation rule, and OpenCode
-reference configured automatically.
+When using Obsidian CLI by choice, set `ENGINEERING_CONTEXT_VAULT_NAME` to the
+vault name if it differs from `Engineering Context`.
 
-## Update another machine
+## Updates
 
-Pull the latest repository changes and rerun:
+Update installed skills through the Skills CLI:
 
 ```bash
-./scripts/setup.sh
+npx skills update
 ```
 
-The Skills CLI refreshes installed copies, while the integration markers avoid
-duplicating the global activation rule.
-
-## Repository layout
+## Repository Layout
 
 ```text
 skills/coding-context-okf/
   SKILL.md
-  references/TEMPLATES.md
-integration/opencode/
-  AGENTS.md
-  reference.jsonc
-scripts/
-  configure-opencode.mjs
-  setup.sh
+  references/
+    OKF-WORKFLOW.md
+    TEMPLATES.md
+LICENSE
+README.md
 ```
 
-The Engineering Context vault is deliberately separate from this repository.
-Keep the vault local or publish it to a private remote because it may contain
-project architecture and implementation history.
+The generated context directory is deliberately separate from this repository.
+Keep it local or use a private remote because it may contain project
+architecture and implementation history.

@@ -41,7 +41,7 @@ title: <Repository name>
 description: <One-sentence repository purpose>
 status: draft
 generated:
-  by: opencode/<model-id>
+  by: <agent>/<model-id>
   at: <ISO-8601 timestamp>
 sources:
   - id: repository-head
@@ -89,7 +89,7 @@ description: <One-sentence intended outcome>
 tags: [branch-context]
 status: draft
 generated:
-  by: opencode/<model-id>
+  by: <agent>/<model-id>
   at: <ISO-8601 timestamp>
 sources:
   - id: repository-head
@@ -140,7 +140,7 @@ description: Current implementation state and handoff for <branch name>.
 tags: [work-progress]
 status: draft
 generated:
-  by: opencode/<model-id>
+  by: <agent>/<model-id>
   at: <ISO-8601 timestamp>
 sources:
   - id: repository-head
@@ -184,7 +184,7 @@ title: <Branch name> decisions
 description: Consequential implementation decisions for <branch name>.
 status: draft
 generated:
-  by: opencode/<model-id>
+  by: <agent>/<model-id>
   at: <ISO-8601 timestamp>
 sources:
   - id: repository-head
@@ -218,7 +218,7 @@ title: <Branch name> verification
 description: Executed checks and observed results for <branch name>.
 status: draft
 generated:
-  by: opencode/<model-id>
+  by: <agent>/<model-id>
   at: <ISO-8601 timestamp>
 sources:
   - id: repository-head
