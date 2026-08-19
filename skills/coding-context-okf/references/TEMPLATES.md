@@ -4,6 +4,11 @@ Replace angle-bracket placeholders with observed values. Do not retain empty
 placeholder text. Optional documents are created only when they contain useful
 evidence.
 
+Keep concepts bounded for selective resume: `overview.md` about 1,000 estimated
+tokens, `context.md` 1,500, `progress.md` 900, and optional decision or
+verification summaries 700 each. Each branch topic targets 300-700 estimated
+tokens. Replace stale detail rather than appending a per-turn journal.
+
 ## Repository `index.md`
 
 ```markdown
@@ -78,6 +83,8 @@ sources:
 ```
 
 Add links to `decisions.md` and `verification.md` only after those files exist.
+Add `* [Topics](~topics/) - Detailed findings retrieved on demand.` only after
+the first topic and `~topics/index.md` exist.
 
 ## Branch `context.md`
 
@@ -123,7 +130,8 @@ sources:
 
 ## Findings
 
-<Important verified discoveries with source references.>
+<Concise verified conclusions. Link detailed findings in `~topics/` rather than
+duplicating their bodies here.>
 
 ## Plan
 
@@ -160,7 +168,7 @@ sources:
 
 ## Completed
 
-<Completed work only.>
+<Concise completed phases and outcomes, not a chronological activity log.>
 
 ## Current
 
@@ -174,6 +182,52 @@ sources:
 
 <Unresolved blockers, or `None`.>
 ```
+
+## Optional Branch `~topics/index.md`
+
+Create this index with the first branch topic:
+
+```markdown
+# Branch Topics
+
+* [<Concept title>](<concept-slug>.md) - <One-sentence retrieval cue.>
+```
+
+## Optional Branch Topic
+
+```markdown
+---
+type: Branch Topic
+title: <Concept title>
+description: <One-sentence statement of the detailed finding>
+tags: [branch-topic, <domain-tag>]
+status: draft
+generated:
+  by: <agent>/<model-id>
+  at: <ISO-8601 timestamp>
+sources:
+  - id: repository-head
+    resource: <remote URL and exact commit scope>
+    title: Repository evidence inspected for this topic
+---
+
+# <Concept title>
+
+## Finding
+
+<Concise explanation of the behavior, contract, invariant, or boundary.>
+
+## Evidence
+
+<Exact files, symbols, commits, commands, or external sources supporting the finding.>
+
+## Implications
+
+<Why this matters to later implementation, review, verification, or maintenance.>
+```
+
+Create one note per coherent concept. Do not use this template for copied source,
+raw logs, obvious symbol facts, or chronological scratch notes.
 
 ## Optional `decisions.md`
 
@@ -237,4 +291,36 @@ sources:
 ## Remaining Risks
 
 <Untested behavior and unresolved failures, or `None known`.>
+```
+
+## Optional Stable Knowledge Concept
+
+Create or update this only after merge or explicit verification against the
+default branch:
+
+```markdown
+---
+type: <Descriptive stable concept type>
+title: <Concept title>
+description: <One-sentence durable repository knowledge>
+tags: [repository-knowledge, <domain-tag>]
+status: stable
+generated:
+  by: <agent>/<model-id>
+  at: <ISO-8601 timestamp>
+sources:
+  - id: repository-head
+    resource: <remote URL and exact default-branch commit scope>
+    title: Default-branch evidence supporting this concept
+---
+
+# <Concept title>
+
+## Summary
+
+<Durable behavior or architecture, with branch-only assumptions removed.>
+
+## Evidence
+
+<Exact current source references.>
 ```

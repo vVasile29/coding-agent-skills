@@ -68,8 +68,9 @@ sources:
 ```
 
 OKF intentionally has no registered `type` taxonomy. Use clear types such as
-`Software Repository`, `Branch Context`, `Work Progress`, `Decision Record`,
-`Verification Record`, or another self-explanatory domain type.
+`Software Repository`, `Branch Context`, `Branch Topic`, `Work Progress`,
+`Decision Record`, `Verification Record`, or another self-explanatory domain
+type.
 
 Use `sources` only for materials actually inspected. Attribute specific claims
 with OKF footnotes when useful. Never claim human verification unless the user
@@ -81,7 +82,9 @@ actually reviewed the content.
 and important commands that are not obvious from the source tree.
 
 `context.md` contains the branch objective, non-goals, constraints, baseline,
-affected areas, significant findings, and current implementation plan.
+affected areas, concise significant findings, and current implementation plan.
+It is the bounded synthesis and navigation map for a resume, not the container
+for every detailed discovery.
 
 `progress.md` contains current worktree path, baseline and observed HEAD,
 completed work, current work, next steps, and blockers. Keep it concise enough
@@ -94,9 +97,20 @@ rationale. Do not use it as a chronological scratchpad.
 commands, observed outcomes, remaining failures, and untested risks; never turn
 an intended command into a claimed result.
 
+`~topics/` contains optional branch-specific concepts that are costly to
+rediscover but not needed in every resume. Each note covers one coherent topic,
+uses `status: draft`, links to exact sources, and targets 300-700 estimated
+tokens. Create `~topics/index.md` with the first topic and link concise findings
+from `context.md`; do not duplicate topic bodies there.
+
+Do not create topic notes for every file or symbol, copied source, raw logs,
+temporary debugging output, obvious facts available through one exact search,
+or turn-by-turn reasoning.
+
 `knowledge/` contains durable repository-level concepts only after they are
-merged or verified against the default branch. Branch-specific observations
-remain in the branch context until then.
+merged or verified against the default branch. Promotion from a branch topic is
+a semantic rewrite with refreshed default-branch sources, not a blind file
+move. Branch-specific observations remain under the branch until then.
 
 ## Update Lifecycle
 
@@ -107,11 +121,16 @@ Update branch documents:
 - after verification changes confidence;
 - when the task reaches completion.
 
+At each checkpoint, keep `context.md` concise and create or update topic notes
+only when detailed knowledge meets the topic criteria. Retrieve topics on
+demand; do not load the whole topic directory during resume.
+
 Do not update the vault after every tool call or minor edit.
 
 Use `status: draft` while branch knowledge is active or unverified. After merge
-or explicit verification against the default branch, change durable concepts to
-`status: stable`. Mark abandoned or superseded concepts `status: deprecated`.
+or explicit verification against the default branch, promote useful topic
+knowledge to `knowledge/` with `status: stable`, merge it into an existing
+stable concept, leave it as branch history, or mark it `status: deprecated`.
 Keep branch folders at stable paths rather than moving them into an archive.
 
 Update `generated.by` and `generated.at` whenever concept content changes.
@@ -139,5 +158,7 @@ Check the affected repository bundle mechanically where possible:
 5. Index entries resolve or are explicitly left as tolerated broken links.
 6. The bundle root declares `okf_version: "0.2"`.
 7. Progress and verification statements match current Git and command results.
+8. Every topic is linked from its immediate `~topics/index.md` and detailed topic
+   bodies are not duplicated in `context.md`.
 
 Report vault files created or updated in the final implementation summary.
